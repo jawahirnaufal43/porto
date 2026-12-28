@@ -225,8 +225,9 @@
       height: 68px;
       border-radius: 50%;
       object-fit: cover;
-      filter: grayscale(100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      object-position: center 22%;
+      filter: grayscale(100%) contrast(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .sc-icon-btn {
@@ -522,8 +523,8 @@
         <!-- Foto & Ikon Share -->
         <div class="sc-top">
           <img
-            src="https://i.pravatar.cc/200?img=11"
-            alt="Ethan Harrison"
+            src="20250328_191121.jpg"
+            alt="Jawahir Naufal W"
             class="sc-avatar"
           >
           <button class="sc-icon-btn" type="button" aria-label="Bagikan">
@@ -537,14 +538,15 @@
 
         <!-- Nama & Role -->
         <div class="sc-identity">
-          <h3>Ethan Harrison</h3>
-          <p>Product designer</p>
+          <h3>Jawahir Naufal W</h3>
+          <p>Web Developer</p>
         </div>
 
         <!-- Tags -->
         <div class="sc-tags">
-          <span class="sc-tag">Figma</span>
-          <span class="sc-tag">UX Design</span>
+          <span class="sc-tag">VS Code</span>
+          <span class="sc-tag">Claude</span>
+          <span class="sc-tag">React</span>
         </div>
 
         <!-- Statistik -->
