@@ -261,6 +261,32 @@
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
 
+    /* ================= TOMBOL KEMBALI KE ATAS ================= */
+    .back-to-top-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .btn-back-top {
+      display: inline-block;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(12, 12, 16, 0.85);
+      border: 1px solid var(--border-hover);
+      border-radius: 999px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+      pointer-events: auto;
+    }
+
+    .btn-back-top:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
     /* ================= HERO (DIGESER KE KIRI AGAR RAPI & TIDAK MEPET FOTO) ================= */
     .hero {
       text-align: left;
@@ -546,7 +572,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <!-- BACKGROUND FLUX LINES -->
   <div id="flux-bg" class="flux-lines-container"></div>
@@ -565,11 +591,6 @@
     <div class="badge">Sistem Informasi</div>
     <h1><span id="vp-heading">Halo, saya Jawahir Naufal W</span></h1>
     <p><span id="vp-bio">Mahasiswa / pelajar yang menekuni bidang Sistem Informasi dengan minat pada pengembangan web dan manajemen basis data, sembari aktif mengabdi sebagai imam dan pengajar qori.</span></p>
-    <div class="hero-buttons">
-      <a href="profil.php" class="btn btn-primary">Lihat Data Diri</a>
-      <a href="#project" class="btn btn-outline">Daftar Project</a>
-      <a href="galeri.php" class="btn btn-outline">Galeri Bukti</a>
-    </div>
   </header>
 
   <!-- PENGALAMAN -->
@@ -615,6 +636,9 @@
         <h4>Pesantren Al-Falah 2 Nagreg, Bandung</h4>
         <p>Berkolaborasi membangun game edukasi berbasis web tentang ilmu tajwid sebagai media belajar interaktif bagi santri.</p>
       </div>
+    </div>
+    <div class="back-to-top-wrap">
+      <a href="#top" class="btn-back-top">&uarr; Kembali ke Atas</a>
     </div>
   </section>
 
@@ -666,6 +690,9 @@
         </a>
       </div>
     </div>
+    <div class="back-to-top-wrap">
+      <a href="#top" class="btn-back-top">&uarr; Kembali ke Atas</a>
+    </div>
   </section>
 
   <!-- KONTAK -->
@@ -679,6 +706,9 @@
         </a>
         <a href="mailto:email.jawahir@example.com" class="btn btn-outline">Kirim Email</a>
       </div>
+    </div>
+    <div class="back-to-top-wrap">
+      <a href="#top" class="btn-back-top">&uarr; Kembali ke Atas</a>
     </div>
   </section>
 
