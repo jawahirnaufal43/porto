@@ -32,6 +32,7 @@
     html { scroll-behavior: smooth; }
 
     body {
+      position: relative;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -83,14 +84,13 @@
       pointer-events: none;
     }
 
-    /* ================= LANYARD 3D (FULL LAYAR, TIDAK TERPOTONG, DI BELAKANG TEKS) ================= */
+    /* ================= LANYARD 3D (DIAM DI ATAS, BISA DITARIK SAMPAI BAWAH, TIDAK TERPOTONG, DI BELAKANG TEKS) ================= */
     .lanyard-wrapper {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100vh;
-      min-height: 680px;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
     }
@@ -139,15 +139,22 @@
       z-index: 2;
     }
 
-    /* BIAR KLIK DI AREA KOSONG HERO TETAP BISA MENARIK KARTU LANYARD */
-    .hero {
+    /* BIAR KLIK DI AREA KOSONG HALAMAN TETAP BISA MENARIK KARTU LANYARD */
+    .hero,
+    section.container {
       pointer-events: none;
     }
     .hero .badge,
     .hero h1,
     .hero p,
     .hero .hero-buttons,
-    .hero .hero-buttons a {
+    .hero .hero-buttons a,
+    .section-title,
+    .timeline-item,
+    .card,
+    .contact-box,
+    .contact-box a,
+    footer {
       pointer-events: auto;
     }
 
@@ -545,7 +552,7 @@
   <div id="flux-bg" class="flux-lines-container"></div>
   <div class="bg-overlay"></div>
 
-  <!-- LANYARD 3D (FULL LAYAR, DIEM DI ATAS, DI BELAKANG TULISAN) -->
+  <!-- LANYARD 3D (DIAM DI ATAS, BISA DITARIK SAMPAI BAWAH, DI BELAKANG TULISAN) -->
   <div class="lanyard-wrapper">
     <div id="lanyard-root" class="lanyard"></div>
   </div>
@@ -1326,7 +1333,7 @@
       const scene = new THREE.Scene();
       const environment = buildEnvironment(renderer);
       scene.environment = environment.texture;
-      const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
+      const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 120);
       const keyLight = new THREE.DirectionalLight(0xffffff, 1.6); keyLight.position.set(-2.5, 4, 6);
       const fillLight = new THREE.DirectionalLight(0xffffff, 0.35); fillLight.position.set(3, -1, 4);
       scene.add(keyLight, fillLight);
@@ -1353,9 +1360,10 @@
       const bodyMesh = new THREE.Mesh(geom.body, edgeMaterial);
       const frontMesh = new THREE.Mesh(geom.face, frontMaterial);
       const backMesh = new THREE.Mesh(geom.face.clone(), backMaterial);
-      frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0006;
+      // JARAK DIPERBESAR AGAR TIDAK Z-FIGHTING / BERGARIS-GARIS
+      frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.005;
       backMesh.rotation.y = Math.PI;
-      backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
+      backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.005);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
       ring.rotation.y = Math.PI / 2 - 0.7;
       ring.position.set(0, layout.ringY, 0);
@@ -1414,19 +1422,29 @@
 
       const frameView = () => {
         const vw = Math.max(1, container.clientWidth);
-        const vh = Math.max(1, container.clientHeight);
+        const fullH = Math.max(1, document.documentElement.scrollHeight, container.clientHeight);
+        const vh = Math.max(1, window.innerHeight);
+
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(vw, vh, false);
-        const aspect = vw / vh;
-        let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-        if (viewHeight * aspect < layout.width / 0.72) viewHeight = (layout.width / 0.72) / aspect;
-        const viewWidth = viewHeight * aspect;
-        camera.aspect = aspect;
-        camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
-        camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+        renderer.setSize(vw, fullH, false);
+
+        const baseAspect = vw / vh;
+        let baseViewHeight = layout.height / clamp(s.size, 0.15, 0.9);
+        if (baseViewHeight * baseAspect < layout.width / 0.72) baseViewHeight = (layout.width / 0.72) / baseAspect;
+        const viewWidth = baseViewHeight * baseAspect;
+
+        const fullViewHeight = baseViewHeight * (fullH / vh);
+        const camZ = fullViewHeight / 2 / Math.tan((FOV * Math.PI) / 360);
+        const camY = -(fullViewHeight - baseViewHeight) / 2;
+
+        camera.aspect = vw / fullH;
+        camera.position.set(0, camY, camZ);
+        camera.lookAt(0, camY, 0);
+        camera.updateProjectionMatrix();
+
         const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-        const anchorY = viewHeight / 2 + 0.2;
-        const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+        const anchorY = baseViewHeight / 2 + 0.2;
+        const cardTop = baseViewHeight / 2 - baseViewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
         const hangTop = cardTop + (layout.hangY - layout.height / 2);
         sim.anchor.set(anchorX, anchorY, 0);
         configureSimulation(sim, layout, anchorY - hangTop);
@@ -1541,6 +1559,7 @@
       frameView();
       placeHanging(sim, layout, s.intro);
       window.addEventListener('resize', frameView);
+      window.addEventListener('load', frameView);
 
       let last = performance.now(); let time = 0;
       const animate = now => {
