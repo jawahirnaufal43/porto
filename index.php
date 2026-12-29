@@ -83,14 +83,15 @@
       pointer-events: none;
     }
 
-    /* ================= LANYARD 3D (DIEM DI ATAS, TIDAK IKUT SCROLL) ================= */
+    /* ================= LANYARD 3D (FULL LAYAR, TIDAK TERPOTONG, DI BELAKANG TEKS) ================= */
     .lanyard-wrapper {
       position: absolute;
       top: 0;
-      right: 0;
-      width: 420px;
-      height: 600px;
-      z-index: 2;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      min-height: 680px;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -98,7 +99,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .lanyard-canvas {
@@ -110,13 +111,13 @@
 
     /* GESER PILLNAV SEDIKIT KE KIRI AGAR TIDAK MEPET LANYARD */
     .pill-nav-wrapper {
+      position: relative;
+      z-index: 10;
       padding-right: 340px;
     }
 
     @media (max-width: 1100px) {
       .lanyard-wrapper {
-        width: 300px;
-        height: 460px;
         opacity: 0.9;
       }
       .pill-nav-wrapper {
@@ -135,7 +136,19 @@
 
     nav, header, section, footer {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+    }
+
+    /* BIAR KLIK DI AREA KOSONG HERO TETAP BISA MENARIK KARTU LANYARD */
+    .hero {
+      pointer-events: none;
+    }
+    .hero .badge,
+    .hero h1,
+    .hero p,
+    .hero .hero-buttons,
+    .hero .hero-buttons a {
+      pointer-events: auto;
     }
 
     /* ================= NAVBAR ================= */
@@ -532,7 +545,7 @@
   <div id="flux-bg" class="flux-lines-container"></div>
   <div class="bg-overlay"></div>
 
-  <!-- LANYARD 3D (SISI KANAN, DIEM DI ATAS) -->
+  <!-- LANYARD 3D (FULL LAYAR, DIEM DI ATAS, DI BELAKANG TULISAN) -->
   <div class="lanyard-wrapper">
     <div id="lanyard-root" class="lanyard"></div>
   </div>
@@ -850,7 +863,7 @@
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
     const CARD_SIZES = { portrait: [1.6, 2.25], landscape: [2.25, 1.6] };
-    const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };
+    const ANCHORS = { left: 0.27, center: 0.5, right: 0.83 };
     const THICKNESS = 0.018;
     const BEVEL = 0.007;
     const JOINTS = 4;
@@ -1285,9 +1298,9 @@
         orientation: 'portrait',
         finish: 'glossy',
         cornerRadius: 0.3,
-        size: 0.6,
-        anchor: 'center',
-        strapLength: 0.5,
+        size: 0.48,
+        anchor: 'right',
+        strapLength: 0.45,
         strapImage: null,
         strapColor: '#111111',
         strapWidth: 0.65,
