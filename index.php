@@ -83,9 +83,9 @@
       pointer-events: none;
     }
 
-    /* ================= LANYARD 3D (SISI KANAN ATAS) ================= */
+    /* ================= LANYARD 3D (DIEM DI ATAS, TIDAK IKUT SCROLL) ================= */
     .lanyard-wrapper {
-      position: fixed;
+      position: absolute;
       top: 0;
       right: 0;
       width: 420px;
@@ -108,17 +108,28 @@
       pointer-events: auto;
     }
 
+    /* GESER PILLNAV SEDIKIT KE KIRI AGAR TIDAK MEPET LANYARD */
+    .pill-nav-wrapper {
+      padding-right: 340px;
+    }
+
     @media (max-width: 1100px) {
       .lanyard-wrapper {
         width: 300px;
         height: 460px;
         opacity: 0.9;
       }
+      .pill-nav-wrapper {
+        padding-right: 220px;
+      }
     }
 
     @media (max-width: 768px) {
       .lanyard-wrapper {
         display: none;
+      }
+      .pill-nav-wrapper {
+        padding-right: 0;
       }
     }
 
@@ -230,11 +241,11 @@
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
 
-    /* ================= HERO ================= */
+    /* ================= HERO (DIGESER KE KIRI AGAR RAPI & TIDAK MEPET FOTO) ================= */
     .hero {
-      text-align: center;
-      padding: 7.5rem 1.5rem 5rem;
-      max-width: 860px;
+      text-align: left;
+      padding: 7.5rem 420px 5rem 1.5rem;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
@@ -252,7 +263,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
       line-height: 1.18;
       margin-bottom: 1.2rem;
       color: var(--text);
@@ -264,13 +275,14 @@
       color: var(--text-secondary);
       font-size: 1.12rem;
       margin-bottom: 2.4rem;
+      max-width: 600px;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
       cursor: default;
     }
 
     .hero-buttons {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 1rem;
       flex-wrap: wrap;
     }
@@ -452,6 +464,10 @@
       backdrop-filter: blur(12px);
     }
 
+    .contact-box .hero-buttons {
+      justify-content: center;
+    }
+
     .contact-box h2 {
       font-size: 2rem;
       color: var(--text);
@@ -473,6 +489,12 @@
       backdrop-filter: blur(10px);
     }
 
+    @media (max-width: 1100px) {
+      .hero {
+        padding: 7.5rem 310px 5rem 1.5rem;
+      }
+    }
+
     @media (max-width: 768px) {
       .menu-toggle { display: block; }
       .nav-links {
@@ -488,6 +510,17 @@
         gap: 1.2rem;
       }
       .nav-links.active { display: flex; }
+      .hero {
+        text-align: center;
+        padding: 6.5rem 1.5rem 4rem;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
       .timeline { padding-left: 1.5rem; }
       .timeline-item::before { left: -2.05rem; }
     }
@@ -499,7 +532,7 @@
   <div id="flux-bg" class="flux-lines-container"></div>
   <div class="bg-overlay"></div>
 
-  <!-- LANYARD 3D (SISI KANAN SESUAI TANDA MERAH) -->
+  <!-- LANYARD 3D (SISI KANAN, DIEM DI ATAS) -->
   <div class="lanyard-wrapper">
     <div id="lanyard-root" class="lanyard"></div>
   </div>
